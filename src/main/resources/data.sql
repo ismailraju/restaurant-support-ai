@@ -11,3 +11,6 @@ INSERT INTO customer_order
 VALUES
     (1002, 101, 'Sultan Dine', 'DELIVERED',
      650.00, true);
+
+
+INSERT INTO  customer_details  ("AGE","STATUS","CUSTOMER_ID","ID","NAME")VALUES(32,'Enabled',101,1,'Raju');
