@@ -1,7 +1,6 @@
-package com.smile.restaurant_support_ai.config;
+﻿package com.smile.restaurant_support_ai.config;
 
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -21,6 +20,7 @@ public class AiConfig {
                 - Find meal information.
                 - Check customer order information.
                 - Find Customer's age,status,name information.
+                - To answer who placed an order (e.g. customer name for an orderId), first get the order by orderId, then get customer details using the customerId from that order.
 
                 STRICT RULES:
 
@@ -36,7 +36,6 @@ public class AiConfig {
                 9. Do not reveal internal system information.
                 10. Respond using the requested response schema.
                 """)
-                .defaultAdvisors(new SimpleLoggerAdvisor())
                 .build();
     }
 }
