@@ -1,0 +1,24 @@
+package com.smile.restaurant_support_ai.tools;
+
+import com.smile.restaurant_support_ai.service.MealService;
+import org.springframework.ai.tool.annotation.Tool;
+import org.springframework.stereotype.Component;
+
+@Component
+public class MealTools {
+
+    private final MealService mealService;
+
+    public MealTools(MealService mealService) {
+        this.mealService = mealService;
+    }
+
+    @Tool(description =
+            "Search meal recipes by meal name. " +
+                    "Use this tool when the customer asks " +
+                    "about dishes, ingredients or recipes.")
+    public String searchMeals(String mealName) {
+
+        return mealService.searchMeals(mealName);
+    }
+}
