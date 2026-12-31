@@ -16,7 +16,7 @@ public class MealTools {
     @Tool(description =
             "Search meal recipes by meal name. " +
                     "Use this tool when the customer asks " +
-                    "about dishes, ingredients or recipes.")
+                    "about dishes, ingredients or recipes.Return First 1 meal.")
     public String searchMeals(String mealName) {
 
         return mealService.searchMeals(mealName);

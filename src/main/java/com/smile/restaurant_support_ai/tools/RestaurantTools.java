@@ -17,7 +17,7 @@ public class RestaurantTools {
 
     @Tool(description =
             "Find restaurants in Dhaka using OpenStreetMap. " +
-                    "Use this tool when customers ask for restaurants.")
+                    "Use this tool when customers ask for restaurants.return only one restaurant.")
     public String searchRestaurants() {
 
         return restaurantClient.searchRestaurants(
