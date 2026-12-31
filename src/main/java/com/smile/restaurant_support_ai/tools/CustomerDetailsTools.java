@@ -1,12 +1,13 @@
-package com.smile.restaurant_support_ai.tools;
+﻿package com.smile.restaurant_support_ai.tools;
 
 import com.smile.restaurant_support_ai.entity.CustomerDetails;
-import com.smile.restaurant_support_ai.entity.CustomerOrder;
 import com.smile.restaurant_support_ai.service.CustomerDetailsService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.stereotype.Component;
 
 @Component
+@Slf4j
 public class CustomerDetailsTools {
 
     private final CustomerDetailsService service;
@@ -16,12 +17,11 @@ public class CustomerDetailsTools {
     }
 
     @Tool(description =
-            "Get an existing customer's details information.such as, age, status, name , customer ID. " +
-                    "Never invent extra information.")
-    public String getCustomerDetails() {
-
-
-        Long customerId = 101L;
+            "Get a customer's details (name, age, status) by customerId. " +
+            "Use this after getting order information when you need the customer's name/details. " +
+            "Never invent extra information.")
+    public String getCustomerDetails(Long customerId) {
+        log.info("[TOOL] Getting customer details for customerId: {}", customerId);
 
         CustomerDetails customerDetails =
                 service.getCustomerDetails(customerId);
