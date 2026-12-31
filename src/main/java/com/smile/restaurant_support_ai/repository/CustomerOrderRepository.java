@@ -12,4 +12,7 @@ public interface CustomerOrderRepository
             Long id,
             Long customerId
     );
+    Optional<CustomerOrder> findById(
+            Long id
+    );
 }

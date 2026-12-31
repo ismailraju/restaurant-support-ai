@@ -10,8 +10,6 @@ import lombok.Data;
 public class CustomerDetails {
 
     @Id
-    private Long id;
-
     private Long customerId;
 
     private String name;

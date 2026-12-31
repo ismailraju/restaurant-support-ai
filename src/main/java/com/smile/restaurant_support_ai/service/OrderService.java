@@ -24,4 +24,15 @@ public class OrderService {
                         new RuntimeException("Order not found")
                 );
     }
+
+    public CustomerOrder getOrder(
+            Long orderId
+    ) {
+        return repository.findById(
+                        orderId
+                )
+                .orElseThrow(() ->
+                        new RuntimeException("Order not found")
+                );
+    }
 }
