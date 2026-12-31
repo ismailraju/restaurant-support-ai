@@ -1,6 +1,7 @@
 package com.smile.restaurant_support_ai.service;
 
 import com.smile.restaurant_support_ai.dto.ChatResponse;
+import com.smile.restaurant_support_ai.tools.CustomerDetailsTools;
 import com.smile.restaurant_support_ai.tools.MealTools;
 import com.smile.restaurant_support_ai.tools.OrderTools;
 import com.smile.restaurant_support_ai.tools.RestaurantTools;
@@ -18,19 +19,21 @@ public class AssistantService {
     private final MealTools mealTools;
     private final RestaurantTools restaurantTools;
     private final OrderTools orderTools;
+    private final CustomerDetailsTools customerDetailsTools;
     private final Validator validator;
 
     public AssistantService(
             ChatClient chatClient,
             MealTools mealTools,
             RestaurantTools restaurantTools,
-            OrderTools orderTools,
+            OrderTools orderTools, CustomerDetailsTools customerDetailsTools,
             Validator validator
     ) {
         this.chatClient = chatClient;
         this.mealTools = mealTools;
         this.restaurantTools = restaurantTools;
         this.orderTools = orderTools;
+        this.customerDetailsTools = customerDetailsTools;
         this.validator = validator;
     }
 
@@ -38,7 +41,7 @@ public class AssistantService {
 
         ChatResponse response = chatClient.prompt()
                 .user(message)
-                .tools(mealTools, restaurantTools, orderTools)
+                .tools(mealTools, restaurantTools, orderTools,customerDetailsTools)
                 .call()
                 .entity(ChatResponse.class);
 

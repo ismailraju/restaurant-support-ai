@@ -20,6 +20,7 @@ public class AiConfig {
                 - Help customers with restaurant questions.
                 - Find meal information.
                 - Check customer order information.
+                - Find Customer's age,status,name information.
 
                 STRICT RULES:
 
