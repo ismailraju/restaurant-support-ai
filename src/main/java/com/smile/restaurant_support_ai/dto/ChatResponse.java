@@ -14,6 +14,9 @@ public record ChatResponse(
         String answer,
 
         @NotNull
-        Boolean requiresHuman
+        Boolean requiresHuman,
+
+        @NotNull
+        Double   confidence
 
 ) {}
