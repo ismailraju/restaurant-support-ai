@@ -28,6 +28,14 @@ A learning Spring Boot project that exposes an AI-powered restaurant support ass
 
 ## Architecture / workflow
 
+### Spring AI tool-calling concept
+
+This project follows the standard Spring AI tool-calling flow (the model asks to call a tool, Spring executes the Java method, and the result is sent back to the model):
+
+![Spring AI tool calling flow](https://docs.spring.io/spring-ai/reference/1.0/_images/tools/tool-calling-01.jpg)
+
+*Image source: [Spring AI Reference — Tool Calling](https://docs.spring.io/spring-ai/reference/1.0/api/tools.html).*
+
 ### High-level flow (Spring AI + Spring + Ollama + tools)
 
 ```mermaid
