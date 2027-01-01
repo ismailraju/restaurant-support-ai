@@ -3,24 +3,39 @@ package com.smile.restaurant_support_ai.client;
 
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
+import tools.jackson.databind.ObjectMapper;
+
+import java.util.List;
 
 @Service
 public class MealApiClient {
 
-  private final  RestClient restClient;
+    private final RestClient restClient;
+    private final tools.jackson.databind.ObjectMapper objectMapper;
 
-    public MealApiClient(RestClient restClient) {
+    public MealApiClient(RestClient restClient, ObjectMapper objectMapper) {
         this.restClient = restClient;
+        this.objectMapper = objectMapper;
     }
 
-    public String searchMeals(String query) {
+    public MealSearchResponseDTO searchMeals(String ingredient) {
 
-        return restClient.get()
+        MealSearchResponseDTO response = restClient.get()
                 .uri(uriBuilder -> uriBuilder
-                        .path("/search.php")
-                        .queryParam("s", query)
+                        .path("/filter.php")
+                        .queryParam("i", ingredient)
                         .build())
                 .retrieve()
-                .body(String.class);
+                .body(MealSearchResponseDTO.class);
+
+        if (response == null || response.meals() == null) {
+            return new MealSearchResponseDTO(List.of());
+        }
+
+        return new MealSearchResponseDTO(
+                response.meals().stream()
+                        .limit(5)
+                        .toList()
+        );
     }
 }
