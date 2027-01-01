@@ -45,4 +45,33 @@ public class RestaurantApiClient {
                 .retrieve()
                 .body(String.class);
     }
+
+    public String searchRestaurants(
+            double south,
+            double west,
+            double north,
+            double east,
+            String nameFilter
+    ) {
+        String nameClause = (nameFilter != null && !nameFilter.isBlank())
+                ? "[\"name\"~\"%s\",i]".formatted(nameFilter.replace("\"", ""))
+                : "";
+
+        String query = """
+            [out:json];
+            node["amenity"="restaurant"]%s
+            (%f,%f,%f,%f);
+            out center tags 5;
+            """.formatted(nameClause, south, west, north, east);
+
+        return restClient.post()
+                .uri("/api/interpreter")
+                .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                .body("data=" + URLEncoder.encode(
+                        query, StandardCharsets.UTF_8
+                ))
+                .retrieve()
+                .body(String.class);
+    }
+
 }
