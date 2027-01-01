@@ -36,6 +36,12 @@ This project follows the standard Spring AI tool-calling flow (the model asks to
 
 *Image source: [Spring AI Reference — Tool Calling](https://docs.spring.io/spring-ai/reference/1.0/api/tools.html).*
 
+Another reference view (Spring AI tool calling flow):
+
+![Spring AI tool search tool calling flow](https://raw.githubusercontent.com/spring-io/spring-io-static/refs/heads/main/blog/tzolov/20260615/spring-ai-tool-search-tool-calling-flow.png)
+
+*Image source: Spring AI blog assets (`spring-io/spring-io-static`).*
+
 ### High-level flow (Spring AI + Spring + Ollama + tools)
 
 ```mermaid
