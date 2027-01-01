@@ -17,7 +17,7 @@ public class OrderTools {
     }
 
     @Tool(description =
-            "Get an existing customer's order information (includes customerId). " +
+            "Get an existing customer's order information (includes customerId, Restaurant ). " +
                     "Never invent order status or refund eligibility.")
     public String getOrderStatus(Long orderId) {
         log.info("[TOOL] Getting customer order information: {}", orderId);
@@ -27,7 +27,7 @@ public class OrderTools {
 
         return """
             Order ID: %s
-            Customer ID: %s 
+            Customer ID: %s
             Restaurant: %s
             Status: %s
             Amount: %s

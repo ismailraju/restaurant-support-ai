@@ -1,4 +1,4 @@
-﻿package com.smile.restaurant_support_ai.tools;
+package com.smile.restaurant_support_ai.tools;
 
 import com.smile.restaurant_support_ai.entity.CustomerDetails;
 import com.smile.restaurant_support_ai.service.CustomerDetailsService;
