@@ -142,38 +142,40 @@ sequenceDiagram
 
 ```text
 src/main/java/com/smile/restaurant_support_ai/
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ RestaurantSupportAiApplication.java      # Spring Boot entry point
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ config/
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ AiConfig.java                        # ChatClient bean + system prompt + advisor
-Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ RestClientConfig.java                # RestClient bean (TheMealDB)
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ controller/
-Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ AssistantController.java              # POST /api/v1/assistant/chat
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ service/
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ AssistantService.java                # Prompt + tools + structured/validated response
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ OrderService.java                    # Order lookup (by id)
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ CustomerDetailsService.java          # Customer lookup (by customerId)
-Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ MealService.java                     # Meal search
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ tools/                                   # Spring AI @Tool definitions (model-callable)
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ OrderTools.java
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ CustomerDetailsTools.java
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ MealTools.java
-Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ RestaurantTools.java
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ client/
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ MealApiClient.java                   # https://www.themealdb.com/api/json/v1/1
-Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ RestaurantApiClient.java             # https://overpass-api.de/api/interpreter
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ entity/                                  # JPA entities (H2)
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ CustomerOrder.java
-Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ CustomerDetails.java
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ repository/                              # Spring Data JPA repositories
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ dto/
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ ChatRequest.java                     # { message }
-│   ├── ChatResponse.java                    # { intent, answer, requiresHuman, confidence }
-Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ exception/
-    Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ GlobalExceptionHandler.java          # 400/500 error responses
+├── RestaurantSupportAiApplication.java      # Spring Boot entry point
+├── config/
+│   ├── AiConfig.java                        # ChatClient bean + system prompt + advisor
+│   └── RestClientConfig.java                # RestClient bean (TheMealDB)
+├── controller/
+│   └── AssistantController.java              # POST /api/v1/assistant/chat
+├── service/
+│   ├── AssistantService.java                # Prompt + tools + structured/validated response
+│   ├── OrderService.java                    # Order lookup (by id)
+│   ├── CustomerDetailsService.java          # Customer lookup (by customerId)
+│   └── MealService.java                     # Meal search
+├── tools/                                   # Spring AI @Tool definitions (model-callable)
+│   ├── OrderTools.java
+│   ├── CustomerDetailsTools.java
+│   ├── MealTools.java
+│   └── RestaurantTools.java
+├── client/
+│   ├── MealApiClient.java                   # https://www.themealdb.com/api/json/v1/1
+│   ├── MealSearchResponseDTO.java           # Meal search response (list of meals)
+│   ├── MealSummaryDTO.java                  # Meal summary (id, name, image)
+│   └── RestaurantApiClient.java             # https://overpass-api.de/api/interpreter
+├── entity/                                  # JPA entities (H2)
+│   ├── CustomerOrder.java
+│   └── CustomerDetails.java
+├── repository/                              # Spring Data JPA repositories
+├── dto/
+│   ├── ChatRequest.java                     # { message }
+│   └── ChatResponse.java                    # { intent, answer, requiresHuman, confidence }
+└── exception/
+    └── GlobalExceptionHandler.java          # 400/500 error responses
 
 src/main/resources/
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ application.yaml                         # port, Ollama, datasource, H2, actuator
-Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ data.sql                                 # seed orders + customers
+├── application.yaml                         # port, Ollama, datasource, H2, actuator
+└── data.sql                                 # seed orders + customers
 ```
 
 ## Prerequisites
