@@ -32,39 +32,39 @@ A learning Spring Boot project that exposes an AI-powered restaurant support ass
 
 ```mermaid
 flowchart TD
-    A[Client / curl] -->|POST /api/v1/assistant/chat<br/>ChatRequest: message| B[AssistantController]
-    B --> C[AssistantService]
+    A["Client / curl"] -->|"POST /api/v1/assistant/chat<br/>ChatRequest: message"| B["AssistantController"]
+    B --> C["AssistantService"]
 
-    C --> D[ChatClient.prompt&#40;&#41;<br/>Spring AI]
-    D --> E[System prompt + user message<br/>AiConfig]
-    D --> F[Registered tools<br/>MealTools · RestaurantTools<br/>OrderTools · CustomerDetailsTools]
+    C --> D["ChatClient.prompt()<br/>Spring AI"]
+    D --> E["System prompt + user message<br/>AiConfig"]
+    D --> F["Registered tools<br/>MealTools, RestaurantTools,<br/>OrderTools, CustomerDetailsTools"]
 
-    D -->|chat request + tool schemas| G[Ollama REST API<br/>http://localhost:11434]
-    G --> H[qwen2.5:3b model]
+    D -->|"chat request + tool schemas"| G["Ollama REST API<br/>http://localhost:11434"]
+    G --> H["qwen2.5:3b model"]
 
-    H -->|tool call request| I{Tool needed?}
-    I -- Yes --> J[Spring AI invokes @Tool method]
-    J --> K[MealTools.searchMeals]
-    J --> L[RestaurantTools.searchRestaurants]
-    J --> M[OrderTools.getOrderStatus]
-    J --> N[CustomerDetailsTools.getCustomerDetails]
+    H -->|"tool call request"| I{"Tool needed?"}
+    I -- Yes --> J["Spring AI invokes @Tool method"]
+    J --> K["MealTools.searchMeals"]
+    J --> L["RestaurantTools.searchRestaurants"]
+    J --> M["OrderTools.getOrderStatus"]
+    J --> N["CustomerDetailsTools.getCustomerDetails"]
 
-    K --> O[MealApiClient → TheMealDB API]
-    L --> P[RestaurantApiClient → Overpass API]
-    M --> Q[OrderService → H2 / customer_order]
-    N --> R[CustomerDetailsService → H2 / customer_details]
+    K --> O["MealApiClient -> TheMealDB API"]
+    L --> P["RestaurantApiClient -> Overpass API"]
+    M --> Q["OrderService -> H2 / customer_order"]
+    N --> R["CustomerDetailsService -> H2 / customer_details"]
 
-    O --> S[Tool result]
+    O --> S["Tool result"]
     P --> S
     Q --> S
     R --> S
-    S -->|tool result message| G
-    H -->|may chain another tool call| I
+    S -->|"tool result message"| G
+    H -->|"may chain another tool call"| I
 
-    I -- No / final answer --> T[Structured ChatResponse<br/>intent, answer, requiresHuman]
-    T --> U[Jakarta Validator]
-    U -->|valid| V[JSON response to client]
-    U -->|invalid| W[Error / exception handled]
+    I -- "No / final answer" --> T["Structured ChatResponse<br/>intent, answer, requiresHuman"]
+    T --> U["Jakarta Validator"]
+    U -->|valid| V["JSON response to client"]
+    U -->|invalid| W["Error / exception handled"]
 ```
 
 ### Sequence diagram (API call → Spring AI → Ollama → tool → response)
@@ -314,7 +314,7 @@ H2 console is enabled in config (default path `/h2-console`, JDBC URL `jdbc:h2:m
 | `MealTools.searchMeals(mealName)` | Meal/recipe search | TheMealDB public API |
 | `RestaurantTools.searchRestaurants()` | Restaurants in Dhaka (fixed bbox) | Overpass / OpenStreetMap |
 
-The system prompt (`AiConfig`) instructs the model to use tools (never invent data) and to chain **order → customer details** when a question needs a customer's name for an order.
+The system prompt (`AiConfig`) instructs the model to use tools (never invent data) and to chain **order -> customer details** when a question needs a customer's name for an order.
 
 ## Notes & troubleshooting
 
