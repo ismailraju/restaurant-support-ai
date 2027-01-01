@@ -1,4 +1,4 @@
-# Restaurant Support AI
+﻿# Restaurant Support AI
 
 A learning Spring Boot project that exposes an AI-powered restaurant support assistant. It uses **Spring AI** with **Ollama** (`qwen2.5:3b`) to answer customer questions, and calls backend "tools" (Java methods) to fetch real data from an H2 database and public APIs instead of guessing.
 
@@ -6,12 +6,12 @@ A learning Spring Boot project that exposes an AI-powered restaurant support ass
 
 ## What it can do
 
-- **Order lookup** — fetch an order by order ID (status, restaurant, amount, refund eligibility, customer ID).
-- **Customer lookup** — fetch customer details (name, age, status) by customer ID.
-- **Order → customer chaining** — answer "who placed order X?" by calling the order tool first, then the customer-details tool with the returned `customerId`.
-- **Meal/recipe search** — search recipes by meal name via [TheMealDB](https://www.themealdb.com/api.php).
-- **Restaurant search** — find restaurants in Dhaka via the [Overpass (OpenStreetMap)](https://overpass-api.de/) API.
-- **Structured responses** — the assistant returns a validated JSON schema (`intent`, `answer`, `requiresHuman`).
+- **Order lookup** - fetch an order by order ID (status, restaurant, amount, refund eligibility, customer ID).
+- **Customer lookup** - fetch customer details (name, age, status) by customer ID.
+- **Order -> customer chaining** - answer "who placed order X?" by calling the order tool first, then the customer-details tool with the returned `customerId`.
+- **Meal/recipe search** - search meals by main ingredient via [TheMealDB](https://www.themealdb.com/api.php) (returns up to 5 matches).
+- **Restaurant search** - find restaurants in Dhaka (optionally by name/brand) via the [Overpass (OpenStreetMap)](https://overpass-api.de/) API.
+- **Structured responses** - the assistant returns a validated JSON schema (`intent`, `answer`, `requiresHuman`, `confidence`).
 
 ## Tech stack
 
@@ -34,7 +34,7 @@ This project follows the standard Spring AI tool-calling flow (the model asks to
 
 ![Spring AI tool calling flow](https://docs.spring.io/spring-ai/reference/1.0/_images/tools/tool-calling-01.jpg)
 
-*Image source: [Spring AI Reference — Tool Calling](https://docs.spring.io/spring-ai/reference/1.0/api/tools.html).*
+*Image source: [Spring AI Reference - Tool Calling](https://docs.spring.io/spring-ai/reference/1.0/api/tools.html).*
 
 Another reference view (Spring AI tool calling flow):
 
@@ -75,13 +75,13 @@ flowchart TD
     S -->|"tool result message"| G
     H -->|"may chain another tool call"| I
 
-    I -- "No / final answer" --> T["Structured ChatResponse<br/>intent, answer, requiresHuman"]
+    I -- "No / final answer" --> T["Structured ChatResponse<br/>intent, answer, requiresHuman, confidence"]
     T --> U["Jakarta Validator"]
     U -->|valid| V["JSON response to client"]
     U -->|invalid| W["Error / exception handled"]
 ```
 
-### Sequence diagram (API call → Spring AI → Ollama → tool → response)
+### Sequence diagram (API call -> Spring AI -> Ollama -> tool -> response)
 
 ```mermaid
 sequenceDiagram
@@ -109,7 +109,7 @@ sequenceDiagram
     end
 
     LLM-->>CC: Final structured response
-    CC-->>SVC: ChatResponse (intent, answer, requiresHuman)
+    CC-->>SVC: ChatResponse (intent, answer, requiresHuman, confidence)
     SVC->>SVC: Validate ChatResponse (Jakarta Validator)
     SVC-->>API: ChatResponse
     API-->>User: 200 OK JSON
@@ -142,38 +142,38 @@ sequenceDiagram
 
 ```text
 src/main/java/com/smile/restaurant_support_ai/
-├── RestaurantSupportAiApplication.java      # Spring Boot entry point
-├── config/
-│   ├── AiConfig.java                        # ChatClient bean + system prompt + advisor
-│   └── RestClientConfig.java                # RestClient bean (TheMealDB)
-├── controller/
-│   └── AssistantController.java              # POST /api/v1/assistant/chat
-├── service/
-│   ├── AssistantService.java                # Prompt + tools + structured/validated response
-│   ├── OrderService.java                    # Order lookup (by id)
-│   ├── CustomerDetailsService.java          # Customer lookup (by customerId)
-│   └── MealService.java                     # Meal search
-├── tools/                                   # Spring AI @Tool definitions (model-callable)
-│   ├── OrderTools.java
-│   ├── CustomerDetailsTools.java
-│   ├── MealTools.java
-│   └── RestaurantTools.java
-├── client/
-│   ├── MealApiClient.java                   # https://www.themealdb.com/api/json/v1/1
-│   └── RestaurantApiClient.java             # https://overpass-api.de/api/interpreter
-├── entity/                                  # JPA entities (H2)
-│   ├── CustomerOrder.java
-│   └── CustomerDetails.java
-├── repository/                              # Spring Data JPA repositories
-├── dto/
-│   ├── ChatRequest.java                     # { message }
-│   └── ChatResponse.java                    # { intent, answer, requiresHuman }
-└── exception/
-    └── GlobalExceptionHandler.java          # 400/500 error responses
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ RestaurantSupportAiApplication.java      # Spring Boot entry point
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ config/
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ AiConfig.java                        # ChatClient bean + system prompt + advisor
+Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ RestClientConfig.java                # RestClient bean (TheMealDB)
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ controller/
+Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ AssistantController.java              # POST /api/v1/assistant/chat
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ service/
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ AssistantService.java                # Prompt + tools + structured/validated response
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ OrderService.java                    # Order lookup (by id)
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ CustomerDetailsService.java          # Customer lookup (by customerId)
+Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ MealService.java                     # Meal search
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ tools/                                   # Spring AI @Tool definitions (model-callable)
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ OrderTools.java
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ CustomerDetailsTools.java
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ MealTools.java
+Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ RestaurantTools.java
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ client/
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ MealApiClient.java                   # https://www.themealdb.com/api/json/v1/1
+Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ RestaurantApiClient.java             # https://overpass-api.de/api/interpreter
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ entity/                                  # JPA entities (H2)
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ CustomerOrder.java
+Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ CustomerDetails.java
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ repository/                              # Spring Data JPA repositories
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ dto/
+Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ ChatRequest.java                     # { message }
+│   ├── ChatResponse.java                    # { intent, answer, requiresHuman, confidence }
+Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ exception/
+    Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ GlobalExceptionHandler.java          # 400/500 error responses
 
 src/main/resources/
-├── application.yaml                         # port, Ollama, datasource, H2, actuator
-└── data.sql                                 # seed orders + customers
+Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ application.yaml                         # port, Ollama, datasource, H2, actuator
+Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ data.sql                                 # seed orders + customers
 ```
 
 ## Prerequisites
@@ -257,11 +257,12 @@ curl --location "http://localhost:8095/api/v1/assistant/chat" \
 {
   "intent": "ORDER_STATUS",
   "answer": "The restaurant name for order 1003 is Tasty Treat.",
-  "requiresHuman": false
+  "requiresHuman": false,
+  "confidence": 0.98
 }
 ```
 
-> The exact `intent`/wording depends on the model; the structure is validated (`intent`, `answer`, `requiresHuman`).
+> The exact `intent`/wording/confidence depends on the model; the structure is validated (`intent`, `answer`, `requiresHuman`, `confidence`).
 
 ### More example prompts
 
@@ -276,24 +277,24 @@ curl -s http://localhost:8095/api/v1/assistant/chat \
   -H "Content-Type: application/json" \
   -d '{"message":"Who placed order 1003?"}'
 
-# Meal search (calls TheMealDB)
+# Meal search (calls TheMealDB, by ingredient)
 curl -s http://localhost:8095/api/v1/assistant/chat \
   -H "Content-Type: application/json" \
-  -d '{"message":"Find chicken recipes for me"}'
+  -d '{"message":"What meals can I make with chicken?"}'
 
 # Restaurant search (calls Overpass/OSM, Dhaka area)
 curl -s http://localhost:8095/api/v1/assistant/chat \
   -H "Content-Type: application/json" \
-  -d '{"message":"Find restaurants in Dhaka"}'
+  -d '{"message":"Find KFC restaurants in Dhaka"}'
 ```
 
 ### Validation / error responses
 
-- Empty/invalid message → `400`:
+- Empty/invalid message -> `400`:
   ```json
   { "error": "INVALID_REQUEST", "message": "Please provide a valid message." }
   ```
-- Processing/LLM/tool failure → `500`:
+- Processing/LLM/tool failure -> `500`:
   ```json
   { "error": "ASSISTANT_ERROR", "message": "Sorry, I cannot process your request right now." }
   ```
@@ -325,8 +326,8 @@ H2 console is enabled in config (default path `/h2-console`, JDBC URL `jdbc:h2:m
 |---|---|---|
 | `OrderTools.getOrderStatus(orderId)` | Order info by order ID (includes `customerId`, restaurant, status, amount, refund) | H2 (`customer_order`) |
 | `CustomerDetailsTools.getCustomerDetails(customerId)` | Customer name/age/status by `customerId` | H2 (`customer_details`) |
-| `MealTools.searchMeals(mealName)` | Meal/recipe search | TheMealDB public API |
-| `RestaurantTools.searchRestaurants()` | Restaurants in Dhaka (fixed bbox) | Overpass / OpenStreetMap |
+| `MealTools.searchMeals(ingredient)` | Find meals by main ingredient (up to 5; id/name/image) | TheMealDB public API (`filter.php`) |
+| `RestaurantTools.searchRestaurants(restaurantName)` | Restaurants in Dhaka, optional name/brand filter (compact result) | Overpass / OpenStreetMap |
 
 The system prompt (`AiConfig`) instructs the model to use tools (never invent data) and to chain **order -> customer details** when a question needs a customer's name for an order.
 
@@ -352,3 +353,8 @@ The system prompt (`AiConfig`) instructs the model to use tools (never invent da
 ## License
 
 No license specified yet. Add a `LICENSE` file before distributing (e.g. MIT) if you plan to open-source it.
+
+
+
+
+
